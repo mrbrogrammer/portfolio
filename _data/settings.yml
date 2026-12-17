@@ -66,6 +66,8 @@ projects:
 - {name: Prop, folder: 'proj-4', file: 'work/proj-4.html'}
 - {name: Email Newsletter, folder: 'proj-6', file: 'work/proj-6.html'}
 - {name: The portfolio of Photoletso, folder: 'proj-7', file: 'work/proj-7.html'}
+- {name: MWR CyberSec Website, folder: 'proj-8', file: 'work/proj-8.html'}
+
 
 
 #-------------------------------
