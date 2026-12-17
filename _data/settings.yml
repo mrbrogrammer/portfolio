@@ -59,14 +59,14 @@ skills:
 # Work Section
 
 projects:
-- {name: MWR CyberSec Website, folder: 'proj-1', file: 'work/proj-1.html'}
-- {name: Zen Magazine, folder: 'proj-2', file: 'work/proj-2.html'}
-- {name: Robot Worlds, folder: 'proj-3', file: 'work/proj-3.html'}
-- {name: BetterPicks, folder: 'proj-4', file: 'work/proj-4.html'}
+- {name: Zen Magazine, folder: 'proj-1', file: 'work/proj-1.html'}
+- {name: Robot Worlds, folder: 'proj-2', file: 'work/proj-2.html'}
+- {name: BetterPicks, folder: 'proj-3', file: 'work/proj-3.html'}
 - {name: Animated Music Player, folder: 'proj-5', file: 'work/proj-5.html'}
-- {name: Prop, folder: 'proj-6', file: 'work/proj-6.html'}
-- {name: Email Newsletter, folder: 'proj-7', file: 'work/proj-7.html'}
-- {name: The portfolio of Photoletso, folder: 'proj-8', file: 'work/proj-8.html'}
+- {name: Prop, folder: 'proj-4', file: 'work/proj-4.html'}
+- {name: Email Newsletter, folder: 'proj-6', file: 'work/proj-6.html'}
+- {name: The portfolio of Photoletso, folder: 'proj-7', file: 'work/proj-7.html'}
+- {name: MWR CyberSec Website, folder: 'proj-8', file: 'work/proj-8.html'}
 
 
 
