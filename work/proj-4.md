@@ -1,11 +1,11 @@
 ---
-project: Prop App
+project: BetterPicks
 ---
 
-![Landing page]({{ site.github.url }}/assets/img/work/proj-4/img1.jpg)
-![Landing page]({{ site.github.url }}/assets/img/work/proj-4/img2.jpg)
-![Landing page]({{ site.github.url }}/assets/img/work/proj-4/img3.jpg)
-![Landing page]({{ site.github.url }}/assets/img/work/proj-4/img4.jpg)
-![Landing page]({{ site.github.url }}/assets/img/work/proj-4/img5.jpg)
+BetterPicks is a web application that displays all your Spotify playlists. For the app to work effectively, the user should already have a Spotify account set up with desired playlists.
 
-<a class="work-cta" markdown="1" href="https://github.com/mrbrogrammer/propapp"><span>Check Repo</span></a>
+![BetterPicks]({{ site.github.url }}/assets/img/work/proj-3/img1.jpg)
+![BetterPicks]({{ site.github.url }}/assets/img/work/proj-3/img2.jpg)
+
+
+<a class="work-cta" markdown="1" href="http://betterpicksbucket.s3-website.eu-north-1.amazonaws.com/"><span>View project</span></a>
