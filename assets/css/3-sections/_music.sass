@@ -32,18 +32,25 @@
       min-width: 200px
 
   .flex-music
-    position: flex
-    diplay: flex
-    align-items: center
+    position: relative
+    display: flex
     justify-content: center
-    height: 100%
-    width: 100%
+    align-items: center
+    margin: 10px
     
     iframe
-      top: 12%
-      width: 350px
+      bottom: 10px
+      display: flex
+      align-items: center
+      justify-content: center
+      width: 300px
       height: 442px
       border: 0
+
+    @media (max-width: 680px)
+      iframe
+        width: 200px
+        height: 300px
 
     @media(max-width: 795px)
       transform: scale(1.4)
@@ -97,6 +104,12 @@
     margin-left: 0
     padding-top: 1px
 
+    .flex-music
+      
+      iframe
+        width: 260px
+        height: 380px
+      
     .home-lead
       text-align: center
       font-weight: bold
