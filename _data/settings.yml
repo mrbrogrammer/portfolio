@@ -13,6 +13,7 @@ menu:
 - {name: Work, url: '#work'}
 - {name: Reviews, url: '#reviews'}
 - {name: Notes, url: '#notes'}
+- {name: Music, url: '#music'}
 - {name: Contact, url: '#contact'}
 
 #-------------------------------
