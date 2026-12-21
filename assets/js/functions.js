@@ -207,6 +207,10 @@ function navSelectionScroll (prevSelection) {
 		$('a[href^="#"').find('div').removeClass('toggle-arrow');
 		$('a[href^="#about"').find('div').addClass('toggle-arrow');
 		$('a[href^="#about"').addClass('toggle-section');
+	} else if ($('#music').offset().top - 500 < wScroll && $('#notes').offset().top - 500 > wScroll) {
+		$('a[href^="#"').find('div').removeClass('toggle-arrow');
+		$('a[href^="#music"').find('div').addClass('toggle-arrow');
+		$('a[href^="#music"').addClass('toggle-section');
 	} else if ($('#notes').offset().top - 500 < wScroll && $('#notes').offset().top - 100 > wScroll) {
 		$('a[href^="#"').find('div').removeClass('toggle-arrow');
 		$('a[href^="#notes"').find('div').addClass('toggle-arrow');
