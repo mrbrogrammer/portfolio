@@ -410,18 +410,29 @@ function clientStuff() {
 }
 
 
-// Initialize a new Lenis instance for smooth scrolling
-const lenis = new Lenis();
+(() => {
+  // Clean up existing Lenis instance and its GSAP ticker callback if re-run via AJAX
+  if (window.lenis) {
+    window.lenis.destroy();
+  }
+  if (window._lenisTickerCallback) {
+    gsap.ticker.remove(window._lenisTickerCallback);
+  }
 
-// Synchronize Lenis scrolling with GSAP's ScrollTrigger plugin
-lenis.on('scroll', ScrollTrigger.update);
+  // Initialize a new Lenis instance for smooth scrolling
+  const lenis = new Lenis();
+  window.lenis = lenis;
 
-// Add Lenis's requestAnimationFrame (raf) method to GSAP's ticker
-// This ensures Lenis's smooth scroll animation updates on each GSAP tick
-gsap.ticker.add((time) => {
-  lenis.raf(time * 1000); // Convert time from seconds to milliseconds
-});
+  // Synchronize Lenis scrolling with GSAP's ScrollTrigger plugin
+  lenis.on('scroll', ScrollTrigger.update);
 
+  // Store the ticker callback so it can be cleanly removed on subsequent AJAX loads
+  window._lenisTickerCallback = (time) => {
+    lenis.raf(time * 1000);
+  };
+
+  gsap.ticker.add(window._lenisTickerCallback);
+})();
 // Disable lag smoothing in GSAP to prevent any delay in scroll animations
 gsap.ticker.lagSmoothing(0);
 
