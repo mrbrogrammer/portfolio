@@ -328,7 +328,7 @@ function workBelt() {
     var height = window.innerHeight;
     showWork = false;
 
-    var returnTarget = target.offset().top - (height * 30) / 100;
+    var returnTarget = target.offset().top - height / 2 + 100;
 
     if (window.lenis) {
       window.lenis.scrollTo(returnTarget, { duration: 0.3 });
@@ -340,7 +340,7 @@ function workBelt() {
       'display': 'inline-flex'
     });
     $('.work-belt').removeClass("slided");
-    $('.work-container').hide(800, function () {
+    $('.work-container').hide(1000, function () {
       if (window.lenis) {
         window.lenis.resize();
       }
