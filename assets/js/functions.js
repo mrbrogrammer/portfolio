@@ -296,62 +296,87 @@ function navbar() {
 	});
 
 }
-
 function workBelt() {
-	var target = $( $('a[href^="#work"').attr('href') );
-	let height = window.innerHeight;
+  var target = $($('a[href^="#work"]').attr('href'));
 
   $(".trigger").remove();
   $(".return").remove();
 
-  $('.thumb-container label').click(function() {
+  $('.thumb-container label').on('click', function () {
     $('.work-belt').addClass("slided");
-		$('#work').addClass("change-size");
+    $('#work').addClass("change-size");
     $('.work-container').show();
-		$('.thumb-container').css({
-			'display': 'none'
-		});
-		if ($(window).width() > 680) {
-			$('html, body').animate({
-					scrollTop: target.offset().top
-			}, 500);
-		} else {
-			$('html, body').animate({
-					scrollTop: target.offset().top - 100
-			}, 500);
-		}
-		showWork = true;
+    $('.thumb-container').css({
+      'display': 'none'
+    });
+
+    var scrollTarget = $(window).width() > 680
+      ? target.offset().top
+      : target.offset().top - 100;
+
+    if (window.lenis) {
+      window.lenis.scrollTo(scrollTarget, { duration: 0.5 });
+    } else {
+      $('html, body').animate({ scrollTop: scrollTarget }, 500);
+    }
+
+    showWork = true;
   });
 
-  $('.work-return').click(function() {
-		showWork = false;
-		$('html, body').animate({
-				scrollTop: target.offset().top - (height * 30) / 100
-		}, 300);
-		$('.thumb-container').css({
-			'display': 'inline-flex'
-		});
+  $('.work-return').on('click', function () {
+    var height = window.innerHeight;
+    showWork = false;
+
+    var returnTarget = target.offset().top - (height * 30) / 100;
+
+    if (window.lenis) {
+      window.lenis.scrollTo(returnTarget, { duration: 0.3 });
+    } else {
+      $('html, body').animate({ scrollTop: returnTarget }, 300);
+    }
+
+    $('.thumb-container').css({
+      'display': 'inline-flex'
+    });
     $('.work-belt').removeClass("slided");
-    $('.work-container').hide(800);
+    $('.work-container').hide(800, function () {
+      if (window.lenis) {
+        window.lenis.resize();
+      }
+      if (window.ScrollTrigger) {
+        ScrollTrigger.refresh();
+      }
+    });
   });
-
 }
 
 
-function  workLoad() {
-
+function workLoad() {
   $.ajaxSetup({ cache: true });
 
-  $('.thumb-container label').click(function() {
+  $('.thumb-container label').on('click', function () {
     var $this = $(this),
         newTitle = $this.find('strong').text(),
         spinner = '<div class="loader">Loading...</div>',
         url = $this.find('.thumb-unit').data('url');
 
-    $('.project-load').html(spinner).load(url);
     $('.project-title').text(newTitle);
-  });
+    $('.project-load').html(spinner);
 
+    $.get(url, function (data) {
+      // Parse HTML with keepScripts = false so jQuery NEVER re-runs <script> tags
+      var cleanHtml = $.parseHTML(data, document, false);
+      $('.project-load').empty().append(cleanHtml);
+
+      // Tell Lenis & ScrollTrigger to recalculate page height for the new content
+      if (window.lenis) {
+        window.lenis.resize();
+      }
+      if (window.ScrollTrigger) {
+        ScrollTrigger.refresh();
+      }
+    });
+  });
 }
 
 function clientStuff() {
