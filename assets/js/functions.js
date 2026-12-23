@@ -1,7 +1,7 @@
-let clientStuffInterval = true;
-let wordStuffOnYoutubeScroll = true;
+var clientStuffInterval = true;
+var wordStuffOnYoutubeScroll = true;
 var prevSelection = $('a[href^="#about"]');
-let showWork = true;
+var showWork = true;
 
 $(function() {
 	filterPosts();
