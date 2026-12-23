@@ -296,6 +296,7 @@ function navbar() {
 	});
 
 }
+
 function workBelt() {
   var target = $($('a[href^="#work"]').attr('href'));
 
@@ -351,32 +352,20 @@ function workBelt() {
 }
 
 
-function workLoad() {
+function  workLoad() {
+
   $.ajaxSetup({ cache: true });
 
-  $('.thumb-container label').on('click', function () {
+  $('.thumb-container label').click(function() {
     var $this = $(this),
         newTitle = $this.find('strong').text(),
         spinner = '<div class="loader">Loading...</div>',
         url = $this.find('.thumb-unit').data('url');
 
+    $('.project-load').html(spinner).load(url);
     $('.project-title').text(newTitle);
-    $('.project-load').html(spinner);
-
-    $.get(url, function (data) {
-      // Parse HTML with keepScripts = false so jQuery NEVER re-runs <script> tags
-      var cleanHtml = $.parseHTML(data, document, false);
-      $('.project-load').empty().append(cleanHtml);
-
-      // Tell Lenis & ScrollTrigger to recalculate page height for the new content
-      if (window.lenis) {
-        window.lenis.resize();
-      }
-      if (window.ScrollTrigger) {
-        ScrollTrigger.refresh();
-      }
-    });
   });
+
 }
 
 function clientStuff() {
