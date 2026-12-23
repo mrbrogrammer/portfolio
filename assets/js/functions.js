@@ -336,11 +336,18 @@ function workBelt() {
       $('html, body').animate({ scrollTop: returnTarget }, 300);
     }
 
-    $('.thumb-container').css({
-      'display': 'inline-flex'
-    });
+    // Fade .thumb-container in while preserving inline-flex layout
+    $('.thumb-container')
+      .css({
+        'display': 'inline-flex',
+        'opacity': 0
+      })
+      .animate({ opacity: 1 }, 600);
+
     $('.work-belt').removeClass("slided");
-    $('.work-container').hide(1000, function () {
+
+    // Fade .work-container out smoothly via opacity instead of shrinking width/height
+    $('.work-container').fadeOut(1000, function () {
       if (window.lenis) {
         window.lenis.resize();
       }
